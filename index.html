@@ -725,12 +725,11 @@
                 });
             });
             
-            // Sort by frequency and then by proximity
+            // Sort by when words first appear in the text (ascending)
             proximityIssues.sort((a, b) => {
-                if (a.minDistance !== b.minDistance) {
-                    return a.minDistance - b.minDistance; // Closer repetitions first
-                }
-                return b.sentenceIndices.length - a.sentenceIndices.length; // More occurrences first
+                const firstAppearanceA = Math.min(...a.sentenceIndices);
+                const firstAppearanceB = Math.min(...b.sentenceIndices);
+                return firstAppearanceA - firstAppearanceB;
             });
             
             displayProximityWarnings(proximityIssues);
